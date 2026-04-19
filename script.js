@@ -28,7 +28,13 @@ const filterBtns       = document.querySelectorAll(".filter-btn");
 //  When the user clicks "+ Add Transaction", run addTransaction()
 // ============================================================
 addBtn.addEventListener("click", addTransaction);
+descriptionInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") addTransaction();
+});
 
+amountInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") addTransaction();
+});
 // ============================================================
 //  STEP 3 — THE addTransaction FUNCTION
 //  This runs every time the user clicks the add button
@@ -55,12 +61,17 @@ function addTransaction() {
   // Date.now() gives a unique number based on the current time
   // We use it as an id so we can find and delete this item later
   const newTransaction = {
-    id: Date.now(),
-    description: description,
-    amount: amount,
-    type: type,
-    category: category,
-  };
+  id: Date.now(),
+  description: description,
+  amount: amount,
+  type: type,
+  category: category,
+  date: new Date().toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }),
+};
 
   // Add the new transaction to our master list
   transactions.push(newTransaction);
@@ -115,7 +126,7 @@ function renderTransactions() {
 
       <div class="tx-info">
         <div class="tx-description">${tx.description}</div>
-        <div class="tx-category">${tx.category}</div>
+        <div class="tx-category">${tx.category} · ${tx.date}</div>
       </div>
 
       <div class="tx-amount ${tx.type}">
@@ -156,6 +167,12 @@ function updateSummary() {
 
   // Change balance colour: red if negative, white if positive
   balanceEl.style.color = balance < 0 ? "#ffd5d5" : "white";
+  // Add or remove the warning animation based on balance
+  if (balance < 0) {
+    balanceEl.classList.add("balance-negative");
+  } else {
+    balanceEl.classList.remove("balance-negative");
+  }
 }
 
 // ============================================================

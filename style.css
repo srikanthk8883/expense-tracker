@@ -1,6 +1,5 @@
 /* ============================================
    RESET & BASE STYLES
-   Removes browser default spacing/styling
    ============================================ */
 * {
   margin: 0;
@@ -16,7 +15,7 @@ body {
 }
 
 /* ============================================
-   HEADER — the green top section
+   HEADER
    ============================================ */
 .app-header {
   background-color: #1d9e75;
@@ -32,7 +31,6 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* The 3-card summary row inside the header */
 .summary-grid {
   display: flex;
   justify-content: center;
@@ -58,7 +56,6 @@ body {
   font-weight: 600;
 }
 
-/* Income shows brighter white, expenses slightly pink */
 .summary-value.income {
   color: #c8fce8;
 }
@@ -68,11 +65,11 @@ body {
 }
 
 /* ============================================
-   MAIN CONTAINER — centres content on page
+   MAIN CONTAINER
    ============================================ */
 .container {
   max-width: 560px;
-  margin: -20px auto 40px;
+  margin: 20px auto 40px;
   padding: 0 16px;
   display: flex;
   flex-direction: column;
@@ -80,11 +77,11 @@ body {
 }
 
 /* ============================================
-   SHARED CARD STYLE
-   Both the form and transaction list use this
+   SHARED CARD STYLE — form, filter, transactions
    ============================================ */
 .form-section,
-.filter-section {
+.filter-section,
+.transaction-section {
   background: white;
   border-radius: 12px;
   padding: 20px;
@@ -92,7 +89,8 @@ body {
 }
 
 .form-section h2,
-.filter-section h2 {
+.filter-section h2,
+.transaction-section h2 {
   font-size: 15px;
   font-weight: 600;
   color: #444;
@@ -129,7 +127,7 @@ select:focus {
 }
 
 /* ============================================
-   BUTTONS
+   ADD BUTTON
    ============================================ */
 #add-btn {
   width: 100%;
@@ -177,7 +175,6 @@ select:focus {
   color: #1d9e75;
 }
 
-/* The currently selected filter button */
 .filter-btn.active {
   background-color: #1d9e75;
   border-color: #1d9e75;
@@ -190,37 +187,31 @@ select:focus {
    ============================================ */
 #transaction-list {
   list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 8px;
 }
 
-/* Each individual transaction row */
 .transaction-item {
-  background: white;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
   border-radius: 10px;
   padding: 12px 16px;
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  width: 100%;
   animation: slideIn 0.25s ease;
 }
 
-/* Smooth entrance animation when a new item is added */
 @keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Coloured dot on the left of each transaction */
 .tx-dot {
   width: 10px;
   height: 10px;
@@ -228,17 +219,12 @@ select:focus {
   flex-shrink: 0;
 }
 
-.tx-dot.income {
-  background-color: #1d9e75;
-}
+.tx-dot.income  { background-color: #1d9e75; }
+.tx-dot.expense { background-color: #e24b4a; }
 
-.tx-dot.expense {
-  background-color: #e24b4a;
-}
-
-/* Text info in the middle */
 .tx-info {
   flex: 1;
+  min-width: 0;
 }
 
 .tx-description {
@@ -253,21 +239,15 @@ select:focus {
   margin-top: 2px;
 }
 
-/* Amount on the right */
 .tx-amount {
   font-size: 15px;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
-.tx-amount.income {
-  color: #1d9e75;
-}
+.tx-amount.income  { color: #1d9e75; }
+.tx-amount.expense { color: #e24b4a; }
 
-.tx-amount.expense {
-  color: #e24b4a;
-}
-
-/* Delete button (the x) */
 .delete-btn {
   background: none;
   border: 1px solid #ddd;
@@ -277,6 +257,7 @@ select:focus {
   padding: 2px 8px;
   cursor: pointer;
   transition: all 0.2s;
+  flex-shrink: 0;
 }
 
 .delete-btn:hover {
@@ -286,11 +267,24 @@ select:focus {
 
 /* ============================================
    EMPTY STATE MESSAGE
-   Shows when no transactions exist
    ============================================ */
 #empty-message {
   text-align: center;
   color: #aaa;
   font-size: 14px;
   padding: 24px 0;
+  margin: 0;
+}
+
+/* ============================================
+   NEGATIVE BALANCE WARNING
+   ============================================ */
+.balance-negative {
+  animation: pulseDanger 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseDanger {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.6; }
+  100% { opacity: 1; }
 }
