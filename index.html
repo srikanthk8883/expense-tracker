@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="app-header">
+      <h1>My Expense Tracker</h1>
+
+      <div class="summary-grid">
+
+        <div class="summary-card">
+          <p class="summary-label">Balance</p>
+          <p class="summary-value" id="balance">$0.00</p>
+        </div>
+
+        <div class="summary-card">
+          <p class="summary-label">Total Income</p>
+          <p class="summary-value income" id="total-income">$0.00</p>
+        </div>
+
+        <div class="summary-card">
+          <p class="summary-label">Total Expenses</p>
+          <p class="summary-value expense" id="total-expenses">$0.00</p>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="container">
+
+      <!-- ADD TRANSACTION FORM -->
+      <section class="form-section">
+        <h2>Add Transaction</h2>
+
+        <div class="form-grid">
+
+          <input
+            type="text"
+            id="description"
+            placeholder="e.g. Grocery run, Monthly salary"
+          />
+
+          <input
+            type="number"
+            id="amount"
+            placeholder="Amount (e.g. 50)"
+            min="0"
+            step="0.01"
+          />
+
+          <select id="type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+
+          <select id="category">
+            <option value="Food">Food</option>
+            <option value="Bills">Bills</option>
+            <option value="Transport">Transport</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Salary">Salary</option>
+            <option value="Other">Other</option>
+          </select>
+
+        </div>
+
+        <button id="add-btn">+ Add Transaction</button>
+
+      </section>
+
+      <!-- FILTER BAR -->
+      <section class="filter-section">
+        <h2>Transaction History</h2>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="income">Income</button>
+          <button class="filter-btn" data-filter="expense">Expenses</button>
+        </div>
+
+      </section>
+
+      <!-- TRANSACTION LIST -->
+      <section>
+        <ul id="transaction-list">
+          <!-- JavaScript will add items here -->
+        </ul>
+        <p id="empty-message">No transactions yet. Add one above!</p>
+      </section>
+
+    </main>
+
+    <!-- Link to our JavaScript file — always at the bottom -->
+    <script src="script.js"></script>
+
+  </body>
+</html>
